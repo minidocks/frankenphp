@@ -15,7 +15,10 @@ versions="
 8.5;8.5;85
 8.5-base;8.5;85;base
 8.5-intl;8.5;85;intl
-latest;8.5;85
+8.6;8.6;86
+8.6-base;8.6;86;base
+8.6-intl;8.6;86;intl
+latest;8.6;86
 "
 
 build() {

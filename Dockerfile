@@ -1,5 +1,5 @@
-ARG version=8.5
-ARG suffix=85
+ARG version=8.6
+ARG suffix=86
 
 FROM minidocks/base AS base
 LABEL maintainer="Martin Hasoň <martin.hason@gmail.com>"
@@ -68,7 +68,6 @@ RUN for module in \
         ldap \
         mysqli \
         mysqlnd \
-        memcached \
         memcached \
         mongodb \
         opcache \

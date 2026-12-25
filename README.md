@@ -1,5 +1,5 @@
-PHP docker image ([minidocks/frankenphp](https://hub.docker.com/r/minidocks/frankenphp))
-========================================================================================
+FrankenPHP docker image ([minidocks/frankenphp](https://hub.docker.com/r/minidocks/frankenphp))
+===============================================================================================
 
 [FrankenPHP](https://frankenphp.dev/) is the Modern PHP App Server written in Go.
 
@@ -13,35 +13,33 @@ Configuration by environment variables
 Installed applications
 ----------------------
 
-- [Composer](https://getcomposer.org/): Dependency Manager for PHP `composer1`
-  and `composer2` (alias `composer`).
+- [Composer](https://getcomposer.org/): Dependency Manager for PHP (`composer`).
 - [PsySH](https://psysh.org/): A runtime developer console, interactive debugger
   and REPL for PHP.
 
 Modules
 -------
 
-| module           | 8.x | 8.5 | tag    |
+OPcache is built into PHP starting with PHP 8.5.
+
+| module           | 8.x | 8.6 | tag    |
 |------------------|:---:|:---:|--------|
 | apcu             |  ✓  |  ✓  | base   |
 | bcmath           |  ✓  |  ✓  | latest |
-| blackfire        |  ✓  |  ✓  | latest |
-| calendar         |  ✓  |  ✓  | latest |
+| calendar         |  ✓  |  ✓  | base   |
 | cgi              |  ✓  |  ✓  | latest |
 | ctype            |  ✓  |  ✓  | base   |
 | curl             |  ✓  |  ✓  | base   |
-| dom              |  ✓  |  ✓  | latest |
-| exif             |  ✓  |  ✓  | latest |
+| dom              |  ✓  |  ✓  | base   |
+| exif             |  ✓  |  ✓  | base   |
 | excimer          |  ✓  |  ✓  | latest |
 | ffi              |  ✓  |  ✓  | latest |
-| fileinfo         |  ✓  |  ✓  | latest |
-| fpm              |  ✓  |  ✓  | latest |
+| fileinfo         |  ✓  |  ✓  | base   |
 | ftp              |  ✓  |  ✓  | latest |
 | gd               |  ✓  |  ✓  | latest |
 | gettext          |  ✓  |  ✓  | latest |
 | gmp              |  ✓  |  ✓  | latest |
 | iconv            |  ✓  |  ✓  | base   |
-| imap             |  ✓  |  ✓  | base   |
 | intl             |  ✓  |  ✓  | intl   |
 | json             |  ✓  |  ✓  | base   |
 | ldap             |  ✓  |  ✓  | latest |
@@ -50,50 +48,55 @@ Modules
 | mongodb          |  ✓  |  ✓  | latest |
 | mysqli           |  ✓  |  ✓  | latest |
 | mysqlnd          |  ✓  |  ✓  | latest |
-| newrelic (amd64) |  ✓  |  ✓  | latest |
-| opcache          |  ✓  |  ×  | latest |
+| opcache          |  ✓  |  ✓  | base   |
 | opentelemetry    |  ✓  |  ✓  | latest |
 | openssl          |  ✓  |  ✓  | base   |
 | pcntl            |  ✓  |  ✓  | base   |
-| pcov             |  ✓  |  ✓  | base   |
+| pcov             |  ✓  |  ✓  | latest |
 | pdo_mysql        |  ✓  |  ✓  | latest |
-| pdo_pgsq         |  ✓  |  ✓  | latest |
+| pdo_pgsql        |  ✓  |  ✓  | latest |
 | pdo_sqlite       |  ✓  |  ✓  | latest |
 | pgsql            |  ✓  |  ✓  | latest |
 | phar             |  ✓  |  ✓  | base   |
 | posix            |  ✓  |  ✓  | base   |
 | protobuf         |  ✓  |  ✓  | latest |
 | redis            |  ✓  |  ✓  | latest |
-| session          |  ✓  |  ✓  | latest |
-| simplexml        |  ✓  |  ✓  | latest |
+| session          |  ✓  |  ✓  | base   |
+| simplexml        |  ✓  |  ✓  | base   |
 | soap             |  ✓  |  ✓  | latest |
-| sockets          |  ✓  |  ✓  | latest |
-| sodium           |  ✓  |  ✓  | latest |
+| sockets          |  ✓  |  ✓  | base   |
+| sodium           |  ✓  |  ✓  | base   |
 | spx              |  ✓  |  ✓  | latest |
 | sqlite3          |  ✓  |  ✓  | latest |
 | tokenizer        |  ✓  |  ✓  | base   |
 | xdebug           |  ✓  |  ✓  | latest |
-| xml              |  ✓  |  ✓  | latest |
-| xmlreader        |  ✓  |  ✓  | latest |
-| xmlwriter        |  ✓  |  ✓  | latest |
+| xml              |  ✓  |  ✓  | base   |
+| xmlreader        |  ✓  |  ✓  | base   |
+| xmlwriter        |  ✓  |  ✓  | base   |
 | xsl              |  ✓  |  ✓  | latest |
 | zip              |  ✓  |  ✓  | latest |
 
 Usage
 -----
 
-Run interactive REPL:
+Check the installed FrankenPHP version:
 
 ```bash
-docker run --rm -it -v `pwd`:`pwd` -w `pwd` minidocks/php
+docker run --rm minidocks/frankenphp frankenphp version
 ```
 
 Tags
 ----
 
+Tags select the PHP version. Each build installs the latest FrankenPHP package
+available for that PHP version from [Henderkes](https://pkg.henderkes.com/).
+
 | Tag         | Size                                                                                                               |
 |-------------|--------------------------------------------------------------------------------------------------------------------|
-| latest, 8.5 | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/latest?style=flat-square&logo=docker&label=size) |
+| latest, 8.6 | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/latest?style=flat-square&logo=docker&label=size) |
+| 8.6-base    | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/8.6-base?style=flat-square&logo=docker&label=size)      |
+| 8.6         | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/8.6?style=flat-square&logo=docker&label=size)           |
+| 8.6-intl    | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/8.6-intl?style=flat-square&logo=docker&label=size)      |
 | 8.5-base    | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/8.5-base?style=flat-square&logo=docker&label=size)      |
 | 8.5         | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/8.5?style=flat-square&logo=docker&label=size)           |
 | 8.5-intl    | ![](https://img.shields.io/docker/image-size/minidocks/frankenphp/8.5-intl?style=flat-square&logo=docker&label=size)      |
